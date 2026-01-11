@@ -118,6 +118,71 @@
       z-index: 1;
     }
 
+    /* PROFILE IMAGE */
+    .profile-container {
+      margin: 0 auto 30px;
+      width: 180px;
+      height: 180px;
+      position: relative;
+      /* animation: fadeIn 1s ease; */
+    }
+
+    .profile-border {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple), var(--accent-pink));
+      background-size: 400% 400%;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* animation: gradientRotate 8s ease infinite; */
+      position: relative;
+    }
+
+    @keyframes gradientRotate {
+      0% {
+        background-position: 0% 50%;
+        transform: rotate(0deg);
+      }
+      50% {
+        background-position: 100% 50%;
+        transform: rotate(180deg);
+      }
+      100% {
+        background-position: 0% 50%;
+        transform: rotate(360deg);
+      }
+    }
+
+    .profile-border::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple), var(--accent-pink));
+      background-size: 400% 400%;
+      animation: gradientRotate 8s ease infinite;
+      filter: blur(20px);
+      opacity: 0.6;
+      z-index: -1;
+    }
+
+    .profile-image {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #1a1a1a;
+      border: 3px solid #0a0a0a;
+      /* transition: transform 0.4s ease; */
+    }
+
+    .profile-container:hover .profile-image {
+      /* transform: scale(1.05); */
+    }
+
     /* Typing effect for name */
     header h1 {
       font-size: 4rem;
@@ -595,6 +660,21 @@
 
     /* Responsive Design */
     @media (max-width: 768px) {
+      .profile-container {
+        width: 150px;
+        height: 150px;
+      }
+
+      .profile-border {
+        width: 150px;
+        height: 150px;
+      }
+
+      .profile-image {
+        width: 140px;
+        height: 140px;
+      }
+
       header h1 {
         font-size: 2.8rem;
       }
@@ -671,6 +751,13 @@
 
   <!-- HERO -->
   <header>
+    <!-- Profile Photo -->
+    <div class="profile-container">
+      <div class="profile-border">
+        <img src="https://i.ibb.co/4RWsQ2Fj/Passport-Profile-Picsart-Ai-Image-Enhancer.jpg" alt="Rudra Patel" class="profile-image">
+      </div>
+    </div>
+
     <h1>Rudra Patel</h1>
     <p class="typing-text">
       <span id="typed-text"></span><span class="typing-cursor"></span>
